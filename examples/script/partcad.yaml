@@ -25,4 +25,4 @@ dependencies:
     type: git
     url: https://github.com/partcad/partcad-examples-csgrs
     track: main
-    revision: 1204e89127375134006bc3b06b86a4e8392c4831
+    revision: 4ac362417076c9833a35a204d89b9e154b94966a

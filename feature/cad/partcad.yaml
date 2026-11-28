@@ -18,5 +18,5 @@ dependencies:
     type: git
     url: https://github.com/partcad/partcad-csgrs
     track: main
-    revision: 9462c7ea8bf3aa6af9c182306816e727a1af9839
+    revision: 55975b0dcec0838d2e4ad9177c2f10390b371929
     web: https://github.com/timschmidt/csgrs

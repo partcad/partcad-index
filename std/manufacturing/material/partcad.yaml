@@ -6,18 +6,21 @@ cover:
   package: plastic
 
 dependencies:
+  # Both catalogues track partcad-0.10.23: their parametric and stacked
+  # declarations ('type: enrich', '%...%' numbers) need that PartCAD at least,
+  # and the branch tracked before, main, promised 0.8.174.
   plastic:
     desc: Standard polymers (thermoplastics, composites, elastomers)
     type: git
     url: https://github.com/partcad/std-manufacturing-materials-plastic
-    track: main
-    revision: 5e9c5a20854dca52c22863eeedd5fde109634c53
+    track: partcad-0.10.23
+    revision: 8744136f7635a75c228dc4154547f65f17d74fb6
   metal:
     desc: Standard metals and alloys (aluminium, steel, stainless, titanium, magnesium, copper, nickel)
     type: git
     url: https://github.com/partcad/std-manufacturing-materials-metals
-    track: main
-    revision: d5e549d14a872c0c1bd66163547e21d348af58b0
+    track: partcad-0.10.23
+    revision: 34a62f1a8822e5a76d296c5550739298a8a9c2b2
 
 # 'fluid' is the third family - air, fresh water and seawater, what a scene is
 # filled with rather than what a part is made of - and it is a sub-directory

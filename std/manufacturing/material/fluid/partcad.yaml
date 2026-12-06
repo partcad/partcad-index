@@ -32,7 +32,7 @@ desc: Standard fluids - air, fresh water and seawater - as PartCAD materials.
 # assumes, so there is deliberately no 'vacuum' here: it is the absence of a
 # medium, not a substance with a density of zero.
 #
-# Four conventions this file keeps, so that a reader does not have to work them
+# Five conventions this file keeps, so that a reader does not have to work them
 # out from the entries:
 #
 # * Every value is SI, as every physical quantity PartCAD states is (only
@@ -67,6 +67,23 @@ desc: Standard fluids - air, fresh water and seawater - as PartCAD materials.
 # * Beside every computed value: which points are the source's own, and what
 #   the rest is - interpolated linearly between them, or a formula of the
 #   document named.
+#
+# * Light. 'ior' is the refractive index n_D - at the sodium D line, 589 nm -
+#   computed, like every other value, from the fluid's temperature, an air's
+#   pressure and a seawater's salinity, and 'transmission' is the share of
+#   light that passes straight through, from 0 to 1, as ISO 13468-1 and ASTM
+#   D1003 measure it for a solid (89 % is 0.89). An index here is with respect
+#   to vacuum, as the IAPWS and NIST formulations below give it; an index
+#   measured in air, as a solid's datasheet commonly states one (ISO 489, ASTM
+#   D542), is smaller by a factor of air's own, about 1.0003 - by about 4e-4
+#   here. All three fluids are clear and state a transmission of 1: beside
+#   each, how much light it takes out of a beam, and over what distance that
+#   begins to show. A part in a colour of its own is drawn in that colour -
+#   opaque, unless the colour states a transmission of its own - while a part
+#   that states no colour is drawn as its material comes. PartCAD reads both
+#   keys from the release that adds 'ior' and 'transmission', to draw a part in
+#   the IDE's 3D view, a shaded 'pc render' and a glTF export; an older PartCAD
+#   ignores them, so they do not move the floor above.
 #
 # 'thermalConductivity' (W/(m*K)) is stated only where the source is exact
 # enough to say: seawater's is not stated, because the correlations for it
@@ -139,6 +156,25 @@ desc: Standard fluids - air, fresh water and seawater - as PartCAD materials.
 (1 + (1.541 + 1.998e-2 * {{ t }} - 9.52e-5 * {{ t }} * {{ t }}) * {{ s }} + (7.974 - 7.561e-2 * {{ t }} + 4.724e-4 * {{ t }} * {{ t }}) * {{ s }} * {{ s }})
 {%- endmacro %}
 
+# IAPWS R9-97, "Release on the Refractive Index of Ordinary Water Substance as
+# a Function of Wavelength, Temperature and Pressure" (Erlangen, 1997),
+# https://iapws.org/documents/release/rindex.download, Eq. (1) with Table 1:
+# (n^2 - 1) / (n^2 + 2) / rho = a0 + a1 rho + a2 T + a3 lambda^2 T +
+# a4 / lambda^2 + a5 / (lambda^2 - lambda_UV^2) + a6 / (lambda^2 - lambda_IR^2)
+# + a7 rho^2, with rho in units of 1000 kg/m^3, T in units of 273.15 K and
+# lambda in units of 0.589 um - so that at 589 nm lambda is 1 - and n with
+# respect to vacuum; solved for n, n = sqrt(3 / (1 - L) - 2), with L the
+# right-hand side times rho. Endorsed from -12 to 500 C and 0 to 1060 kg/m^3;
+# in liquid water at ambient pressure, from 400 to 700 nm, it is within 6e-5
+# below 5 C and 1.5e-5 from 5 to 60 C (its Table 2). The release takes the
+# density from the IAPWS-95 formulation, which is where the ITTC's fresh water
+# (above) comes from too. This writes n at 589 nm as expression text; 't' and
+# 'rho' are the expressions of the temperature in C and of the density in
+# kg/m^3.
+{% macro iapws_ior(t, rho) -%}
+sqrt(3 / (1 - ({{ rho }}) / 1000 * (0.244257733 + 1.58920570e-3 + 2.45934259e-3 / (1 - 0.2292020 * 0.2292020) + 0.900704920 / (1 - 5.432937 * 5.432937) + (-3.73234996e-3 + 2.68678472e-4) * ({{ t }} + 273.15) / 273.15 + ({{ rho }}) / 1000 * (9.74634476e-3 - 1.66626219e-2 * ({{ rho }}) / 1000))) - 2)
+{%- endmacro %}
+
 materials:
   air:
     formal: Air
@@ -193,6 +229,29 @@ materials:
     # T in K (Diston, Eq. (6.21)-(6.22)); 1.789380e-5 at 15 C, which ICAO prints
     # as 1.7894e-5 (ibid., Eq. (6.9)).
     viscosity: "%1.458e-6 * pow(temperature + 273.15, 1.5) / (temperature + 273.15 + 110.4)%"
+    # n_D with respect to vacuum. The modified Edlen equation - Birch and
+    # Downs' update of Edlen's, Metrologia 30, 155 (1993) and 31, 315 (1994) -
+    # as NIST gives it, Eq. (A42) to (A48), at a vacuum wavelength of 0.589 um
+    # and the 450 umol/mol of CO2 it assumes: n = 1 + p (n_s - 1) X / 96095.43,
+    # n_s - 1 = 1e-8 (8342.54 + 2406147 / (130 - S) + 15998 / (38.9 - S)),
+    # S = 1 / lambda^2, X = (1 + 1e-8 (0.601 - 0.00972 t) p) / (1 + 0.003661 t),
+    # p in Pa and t in C; dry, so without (A49)'s water-vapour term. J. A. Stone
+    # and J. H. Zimmerman, NIST, "Index of Refraction of Air",
+    # https://emtoolbox.nist.gov/wavelength/Documentation.asp
+    # 1.00027715 at 15 C and 101325 Pa. NIST's calculator takes -40 to 100 C and
+    # 10 to 140 kPa; beyond those it is extrapolated, an estimate - p / (1 +
+    # 0.003661 t) is the perfect gas's density, and the rest of X moves n - 1 by
+    # at most half a percent anywhere in this entry's range.
+    ior: "%1 + pressure * 1e-8 * (8342.54 + 2406147 / (130 - 1 / (0.589 * 0.589)) + 15998 / (38.9 - 1 / (0.589 * 0.589))) * (1 + 1e-8 * (0.601 - 0.00972 * temperature) * pressure) / ((1 + 0.003661 * temperature) * 96095.43)%"
+    # Clear: Rayleigh scattering by standard air (1013.25 mbar, 288.15 K) takes
+    # 4.261e-2 per km out of a beam at 400 nm, the bluest light, which is
+    # 4.3e-5 per metre - in proportion to the number of molecules, so about
+    # 1.1e-4 per metre in the densest air here, -50 C and 200 kPa, where a
+    # hundred metres of it still lets through 99 %. A. Bucholtz,
+    # "Rayleigh-scattering calculations for the terrestrial atmosphere",
+    # Applied Optics 34(15), 2765-2773 (1995), Table 2,
+    # https://opg.optica.org/ao/abstract.cfm?uri=ao-34-15-2765
+    transmission: 1
     tags:
       - fluid
       - gas
@@ -227,6 +286,18 @@ materials:
     # of the ITTC's rows at every 0.1 C, about one unit of the last digit they
     # print.
     viscosity: "%interpolate(temperature, {{ ittc_temperature }}, {{ ittc_fresh_viscosity }})%"
+    # n_D with respect to vacuum. The IAPWS formulation (above) at the ITTC's
+    # density (above, interpolated as 'density' is): 1.333763 at 15 C, within
+    # 1.5e-5 from 5 to 50 C and 6e-5 below 5 C.
+    ior: "%{{ iapws_ior('temperature', 'interpolate(temperature, ' ~ ittc_temperature ~ ', ' ~ ittc_fresh_density ~ ')') }}%"
+    # Clear over the size of a part: pure water absorbs 0.0565 per metre at
+    # 550 nm and most at the red end of the spectrum, 0.624 per metre at
+    # 700 nm, where a centimetre of it lets through 99.4 % and ten centimetres
+    # about 94 % - though a metre only 54 %. R. M. Pope and E. S. Fry,
+    # "Absorption spectrum (380-700 nm) of pure water. II. Integrating cavity
+    # measurements", Applied Optics 36, 8710-8723 (1997), as tabulated at
+    # https://omlc.org/spectra/water/data/pope97.txt
+    transmission: 1
     tags:
       - fluid
       - liquid
@@ -263,6 +334,30 @@ materials:
     # which is within 1.4e-4 of the value of the ITTC's Table 4 (15 C, 10 to
     # 40 g/kg).
     viscosity: "%interpolate(temperature, {{ ittc_temperature }}, {{ ittc_sea_viscosity }}) * ({{ sharqawy_viscosity_factor('temperature', '(salinity / 1000)') }} / {{ sharqawy_viscosity_factor('temperature', '(35.16504 / 1000)') }})%"
+    # n_D with respect to vacuum: fresh water's (above) plus what the salt adds,
+    # the salinity terms of Quan and Fry's Eq. (3) at 589 nm,
+    # (n1 + n2 t + n3 t^2) S + n6 S / lambda, with n1 = 1.779e-4,
+    # n2 = -1.05e-6, n3 = 1.6e-8, n6 = 0.01155, lambda in nm and S in parts per
+    # thousand, taken as the practical salinity, 35 / 35.16504 of the absolute.
+    # X. Quan and E. S. Fry, "Empirical equation for the index of refraction of
+    # seawater", Applied Optics 34(18), 3477-3480 (1995); a copy at
+    # https://wm.umg.edu.pl/sites/default/files/zalaczniki/refr-sal-temper.pdf
+    # Fitted from 0 to 30 C and 0 to 35 parts per thousand, and reproducing
+    # Sager's data at 589.3 nm, 10 to 30 C and 10 to 40, to within 5e-5; above
+    # 30 C the salt's share is extrapolated, an estimate. Their index is
+    # relative to air - their own fresh water is the IAPWS value over air's
+    # index to within 3e-5 from 0 to 30 C, and 3.7e-4 below the IAPWS value
+    # itself - which changes the salt's share by less than 2e-6. 1.340251 at
+    # 15 C and standard salinity, within 1.1e-5 of Quan and Fry's whole equation
+    # times air's index.
+    ior: "%{{ iapws_ior('temperature', 'interpolate(temperature, ' ~ ittc_temperature ~ ', ' ~ ittc_fresh_density ~ ')') }} + (1.779e-4 - 1.05e-6 * temperature + 1.6e-8 * temperature * temperature + 0.01155 / 589) * salinity * 35 / 35.16504%"
+    # Clear, as fresh water is (above): measured in pure and salt water from 0
+    # to 38 PSU, once the index's effect is accounted for, salinity's effect on
+    # absorption at visible wavelengths is negligible. W. S. Pegau, D. Gray and
+    # J. R. Zaneveld, "Absorption and attenuation of visible and near-infrared
+    # light in water: dependence on temperature and salinity", Applied Optics
+    # 36(24), 6035-6046 (1997), doi:10.1364/ao.36.006035
+    transmission: 1
     tags:
       - fluid
       - liquid

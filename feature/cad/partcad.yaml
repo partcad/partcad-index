@@ -21,9 +21,9 @@ dependencies:
     revision: 55975b0dcec0838d2e4ad9177c2f10390b371929
     web: https://github.com/timschmidt/csgrs
   mucad:
-    desc: Parts written in µcad, the declarative CAD programming language of mucad.org (`.mu` files) -- with their parameters set on the values the source starts with, and in the colours it gives its parts -- compiled by µcad's own command line tool, which the package builds for every platform and downloads on first use.
+    desc: Parts written in µcad, the declarative CAD programming language of mucad.org (`.mu` files) -- with their parameters set on the values the source starts with, and in the colours it gives its parts -- compiled by µcad's own command line tool, which the package builds for Linux (x86_64, aarch64), macOS (Apple silicon, Intel) and Windows (x86_64) and downloads on first use.
     type: git
     url: https://github.com/partcad/partcad-mucad
     track: main
-    revision: 27a5c277f9bbfdd804a416703a341ce9a04bcc50
+    revision: 304f5c91e5fde43daf0ffeb2d79a6ba935ab1684
     web: https://codeberg.org/mucad/mucad

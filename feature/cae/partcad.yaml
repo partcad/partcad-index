@@ -4,7 +4,7 @@ dependencies:
     type: git
     url: https://github.com/partcad/partcad-cae-calculix
     track: main
-    revision: 12e0ed5796bf1d12bc963a78c1d79d70f1743cef
+    revision: a28d06e8a044510f1c75948ed73d1cef3fb237c8
     web: https://www.calculix.de/
   code_aster:
     desc: Finite element, modal and heat transfer analysis, by Code_Aster.

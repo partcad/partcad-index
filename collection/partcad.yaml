@@ -17,13 +17,15 @@ desc: |
 # wrappers), which hands a repository plugin the key it is asked for already
 # taken apart ('query').
 dependencies:
-  # Free models need no account at all, paid ones their buyer's 'pc login'.
+  # Details and search need no account; every file takes a Printables sign-in
+  # ('pc login'), free ones too, since Printables began asking anonymous
+  # downloads to pass a human check (2026-12-08). A paid one, its buyer's.
   printables:
     desc: Models on Printables, a part per file, by the model's number.
     type: git
     url: https://github.com/partcad/partcad-repo-printables
     track: main
-    revision: 58312596b18ea94ada92af19dd5a664a8a3dc3a2
+    revision: 6e9b28704fd3460df4a0e29d8c1a3268193c5286
   # A model's details and each print profile's preview mesh need no account;
   # the files the designer uploaded take a MakerWorld (Bambu Lab) sign-in.
   makerworld:

@@ -12,9 +12,9 @@ here is pinned to an exact commit, every dependency declares the oldest PartCAD
 it works with, and a breaking change to a package goes to a new branch rather
 than to the one the index tracks. Requiring a newer PartCAD is the exception:
 the index supports the newest PartCAD release, so a package may raise its
-`partcad:` on the branch the index tracks. It also says how the index is
-released: nothing merges to `main`, which only ever moves by fast-forward from
-`devel`, and only once the PartCAD it needs is on PyPI.
+`partcad:` on the branch the index tracks, to a PartCAD that is on PyPI. It also
+says how the index is released: nothing merges to `main`, which only ever moves
+by fast-forward from `devel`, and only once the PartCAD it needs is on PyPI.
 
 ## Syntax
 

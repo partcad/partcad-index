@@ -30,10 +30,10 @@ change to all of them, and these rules exist so that it is never a surprise.
    branch is expected to keep working for everything that uses it: moving the pin to the tip of that branch must
    never be what breaks somebody's package. **The one exception is the PartCAD it needs.** The index supports
    the newest PartCAD release, not every release since a package was added (see [Which PartCAD the index
-   supports](#which-partcad-the-index-supports)), so a tracked branch may raise its `partcad:` floor to
-   require a newer PartCAD. A PartCAD older than the new floor then refuses the package with `Incompatible
-   PartCAD version!`, and the answer is `pc upgrade`. The index's `main` still pins such a commit only once the
-   PartCAD it requires is on PyPI (rule 2).
+   supports](#which-partcad-the-index-supports)), so a tracked branch may raise its `partcad:` floor to a
+   newer PartCAD **once that release is on PyPI**. A PartCAD older than the new floor then refuses the package
+   with `Incompatible PartCAD version!`, and the answer is `pc upgrade`. A change that needs a PartCAD not on
+   PyPI yet waits on a branch of its own (see [Updating a package](#updating-a-package)).
 5. **Every dependency declares the oldest PartCAD it works with**, as `partcad:` in its own `partcad.yaml`
    (`partcad: ">=0.8.175"`). A PartCAD older than that then refuses the package with `Incompatible PartCAD
    version!` instead of reading it wrong. Packages outside the index should do the same.
@@ -74,11 +74,17 @@ yours, write the commit by hand (`git ls-remote <url> refs/heads/<branch>` says 
 What "breaks nobody" means for a tracked branch:
 
 * it works with the PartCAD its `partcad:` names and every release after it. Raising `partcad:` to use a
-  feature of a newer PartCAD is allowed on the tracked branch (rule 4): say so in the pull request that moves
-  the pin, which merges to `devel` once that PartCAD is on PartCAD's `devel` and reaches `main` once it is on
-  PyPI. A package that wants to keep serving older releases as well can choose between two forms in
-  `partcad.yaml`, which is a Jinja2 template: `{% if partcad_version_at_least("0.8.200") %}` ([Serving two
-  PartCADs at once](https://partcad.readthedocs.io/en/latest/config_package.html#serving-two-partcads));
+  feature of a newer PartCAD is allowed on the tracked branch once that PartCAD is on PyPI (rule 4), and the
+  pull request that moves the pin says so. Until it is, the change waits on a branch of its own: on the
+  tracked branch it would hand everybody who tracks that branch directly a floor no `pc upgrade` can meet
+  yet. The index's `devel` may track that branch in the meantime, from as soon as the PartCAD it needs is on
+  PartCAD's `devel` -- a PartCAD running from its sources reads the index's `devel`, which is how a package and
+  the PartCAD feature it needs are developed together -- and goes back to the tracked branch once the release
+  is on PyPI and the change is merged there. A package that wants to keep serving older releases as well can
+  choose between two forms in `partcad.yaml`, which is a Jinja2 template, asking first whether the PartCAD
+  reading it knows the question: `{% if partcad_version_major is defined and
+  partcad_version_at_least("0.8.200") %}` ([Serving two PartCADs at
+  once](https://partcad.readthedocs.io/en/latest/config_package.html#serving-two-partcads));
 * everything other packages may refer to is still there and still means the same: every part, assembly,
   sketch, interface, port, parameter and sub-package, with the same name, units, defaults and placement.
   Add new things beside the old ones, and say in `desc:` which old ones are deprecated.
@@ -168,8 +174,9 @@ price of making `pc upgrade` part of `pc update`.
 
 What still holds:
 
-* **The order of the releases** (rule 2). The index's `main` pins a commit only once the PartCAD its `partcad:`
-  requires is on PyPI, so that the floor `pc update` hands out is one `pc upgrade` can meet.
+* **The order of the releases.** A tracked branch raises its floor only to a PartCAD that is on PyPI, and the
+  index's `main` pins a commit only once the PartCAD its `partcad:` requires is there (rule 2), so that every
+  floor `pc update` hands out is one `pc upgrade` can meet.
 * **Saying so.** The pull request that moves a pin across a raised `partcad:` names the PartCAD it now requires.
 * **Everything else in rule 4.** A raised floor is the only change the exception covers: what other packages
   refer to stays, as [Making a breaking change](#making-a-breaking-change) says.

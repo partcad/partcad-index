@@ -10,11 +10,12 @@ dependencies:
   # //pub/svc/commerce: LEGO's Pick a Brick (lego-pick-a-brick) and BrickLink
   # (bricklink).
   #
-  # Tracks partcad-0.8.280: LEGO's colours, materials and finishes need that
-  # PartCAD at least, and the branch tracked before, main, promised 0.8.174.
+  # Needs PartCAD 0.10.23: ABS and Polycarbonate are 'type: enrich' of the
+  # standard plastics. The 'partcad-0.8.280' branch, which the index tracked
+  # before, stays where it is: earlier commits of the index name it.
   lego:
     desc: LEGO parts from the LDraw library, as parametric PartCAD parts
     type: git
     url: https://github.com/partcad/partcad-ldraw/
-    track: partcad-0.8.280
-    revision: 77ecf0c98987a29ff61d0ac68ad695f225e82e0c
+    track: main
+    revision: 6baf2bb1b3b929f2cc27a5e4d58f2304107c2f47

@@ -30,12 +30,17 @@ change to all of them, and these rules exist so that it is never a surprise.
    branch is expected to keep working for everything that uses it: moving the pin to the tip of that branch must
    never be what breaks somebody's package. **The one exception is the PartCAD it needs.** The index supports
    the newest PartCAD release, not every release since a package was added (see [Which PartCAD the index
-   supports](#which-partcad-the-index-supports)), so a tracked branch may raise its `partcad:` floor to a
-   newer PartCAD **once that release is on PyPI**. A PartCAD older than the new floor then refuses the package
-   with `Incompatible PartCAD version!`, and the answer is `pc upgrade`. A change that needs a PartCAD not on
-   PyPI yet waits on a branch of its own (see [Updating a package](#updating-a-package)).
-5. **Every dependency declares the oldest PartCAD it works with**, as `partcad:` in its own `partcad.yaml`
-   (`partcad: ">=0.8.175"`). A PartCAD older than that then refuses the package with `Incompatible PartCAD
+   supports](#which-partcad-the-index-supports)), so a tracked branch may raise its `partcad:` floor to
+   `">=N"` **once N, or a release after it, is on PyPI**. A PartCAD older than the new floor then refuses the
+   package with `Incompatible PartCAD version!`, and the answer is `pc upgrade`. A change that needs a PartCAD
+   no release on PyPI meets yet waits on a branch of its own (see [Updating a package](#updating-a-package)).
+5. **Every dependency declares the oldest PartCAD it works with**, as `partcad:` in its own `partcad.yaml`:
+   `partcad: ">=0.8.175"`, that release *or later*. `partcad:` is an expression, not a version -- a version
+   specifier like a line of `requirements.txt` ([PEP 440](https://peps.python.org/pep-0440/#version-specifiers))
+   -- and `">=N"` is the form to write: every later release reads what N reads, and the index supports the
+   newest one, so an upper bound would only turn away the release everybody is asked to upgrade to. N need
+   not be a release that reached PyPI, either; not every version bump does, and a later release meets `">=N"`
+   all the same. A PartCAD the expression does not admit refuses the package with `Incompatible PartCAD
    version!` instead of reading it wrong. Packages outside the index should do the same.
 6. **Every `git` dependency is pinned to a particular revision**, with `track:` or without it.
 
@@ -74,13 +79,13 @@ yours, write the commit by hand (`git ls-remote <url> refs/heads/<branch>` says 
 What "breaks nobody" means for a tracked branch:
 
 * it works with the PartCAD its `partcad:` names and every release after it. Raising `partcad:` to use a
-  feature of a newer PartCAD is allowed on the tracked branch once that PartCAD is on PyPI (rule 4), and the
-  pull request that moves the pin says so. Until it is, the change waits on a branch of its own: on the
+  feature of a newer PartCAD is allowed on the tracked branch once a release that meets it is on PyPI (rule 4),
+  and the pull request that moves the pin says so. Until then, the change waits on a branch of its own: on the
   tracked branch it would hand everybody who tracks that branch directly a floor no `pc upgrade` can meet
   yet. The index's `devel` may track that branch in the meantime, from as soon as the PartCAD it needs is on
   PartCAD's `devel` -- a PartCAD running from its sources reads the index's `devel`, which is how a package and
-  the PartCAD feature it needs are developed together -- and goes back to the tracked branch once the release
-  is on PyPI and the change is merged there. A package that wants to keep serving older releases as well can
+  the PartCAD feature it needs are developed together -- and goes back to the tracked branch once such a
+  release is on PyPI and the change is merged there. A package that wants to keep serving older releases as well can
   choose between two forms in `partcad.yaml`, which is a Jinja2 template, asking first whether the PartCAD
   reading it knows the question: `{% if partcad_version_major is defined and
   partcad_version_at_least("0.8.200") %}` ([Serving two PartCADs at
@@ -134,7 +139,8 @@ For the maintainers of this repository:
    `PC_DEVEL_INDEX=true`) makes any command in a package that imports the index use its `devel` instead of its
    `main`, wherever it appears in the dependency tree. A PartCAD running from its sources (`pip install -e`,
    `poetry install`) does that by default.
-3. **Wait for the PartCAD release this needs to be on PyPI.** Not for PartCAD's `main` to point at it -- that
+3. **Wait for a PartCAD release this needs to be on PyPI** -- the one a `partcad:` names, or a later one, since
+   not every version bump reaches PyPI. Not for PartCAD's `main` to point at it -- that
    push only *starts* PartCAD's `Deployment` run, which builds the standalone bundles, the IDE, the `.vsix` and
    the plugin before `Publish to PyPI` uploads anything, and on `main` that job waits for a maintainer to
    approve its `pypi` environment. So PartCAD's `main` can be at a version that is not installable yet, or that
@@ -174,8 +180,8 @@ price of making `pc upgrade` part of `pc update`.
 
 What still holds:
 
-* **The order of the releases.** A tracked branch raises its floor only to a PartCAD that is on PyPI, and the
-  index's `main` pins a commit only once the PartCAD its `partcad:` requires is there (rule 2), so that every
+* **The order of the releases.** A tracked branch raises its floor only to one a release on PyPI meets, and
+  the index's `main` pins a commit only once a release its `partcad:` admits is there (rule 2), so that every
   floor `pc update` hands out is one `pc upgrade` can meet.
 * **Saying so.** The pull request that moves a pin across a raised `partcad:` names the PartCAD it now requires.
 * **Everything else in rule 4.** A raised floor is the only change the exception covers: what other packages

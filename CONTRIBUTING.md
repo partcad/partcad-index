@@ -27,9 +27,13 @@ change to all of them, and these rules exist so that it is never a surprise.
    instead, so every fetch of it resolves to the same commit. Nothing a consumer gets from the index changes
    until a pull request here changes a `revision:`.
 4. **A tracked branch is a promise.** Once a dependency is added to `devel` or `main` tracking a branch, that
-   branch is expected to keep working with every PartCAD release since the one the dependency's own
-   `partcad:` required at that moment. Moving the pin to the tip of that branch must never be what breaks
-   somebody.
+   branch is expected to keep working for everything that uses it: moving the pin to the tip of that branch must
+   never be what breaks somebody's package. **The one exception is the PartCAD it needs.** The index supports
+   the newest PartCAD release, not every release since a package was added (see [Which PartCAD the index
+   supports](#which-partcad-the-index-supports)), so a tracked branch may raise its `partcad:` floor to a
+   newer PartCAD **once that release is on PyPI**. A PartCAD older than the new floor then refuses the package
+   with `Incompatible PartCAD version!`, and the answer is `pc upgrade`. A change that needs a PartCAD not on
+   PyPI yet waits on a branch of its own (see [Updating a package](#updating-a-package)).
 5. **Every dependency declares the oldest PartCAD it works with**, as `partcad:` in its own `partcad.yaml`
    (`partcad: ">=0.8.175"`). A PartCAD older than that then refuses the package with `Incompatible PartCAD
    version!` instead of reading it wrong. Packages outside the index should do the same.
@@ -44,9 +48,9 @@ releases and breaking changes](https://partcad.readthedocs.io/en/latest/contribu
 1. Find the most appropriate parent package by browsing the directories, and create a directory of your own
    if none fits. A sub-directory holding a `partcad.yaml` is a package of the directory above it, so every
    directory on the way down from the top level needs one, if only an empty one.
-2. Make sure the package's own `partcad.yaml` says `partcad:`, as low as it truthfully can (rule 5): that is
-   where the branch's promise (rule 4) starts. `pc init` writes the version that ran it, which is truthful but
-   often higher than it needs to be.
+2. Make sure the package's own `partcad.yaml` says `partcad:`, as low as it truthfully can (rule 5), so that
+   no PartCAD is turned away that could read it. `pc init` writes the version that ran it, which is truthful
+   but often higher than it needs to be.
 3. Add the dependency, pinned. From the parent package's directory:
 
    ```shell
@@ -69,9 +73,17 @@ yours, write the commit by hand (`git ls-remote <url> refs/heads/<branch>` says 
 
 What "breaks nobody" means for a tracked branch:
 
-* it still works with every PartCAD release in its window (rule 4). Using a feature of a newer PartCAD on the
-  same branch is possible by choosing between two forms in `partcad.yaml`, which is a Jinja2 template:
-  `{% if partcad_version_at_least("0.8.200") %}` ([Serving two PartCADs at
+* it works with the PartCAD its `partcad:` names and every release after it. Raising `partcad:` to use a
+  feature of a newer PartCAD is allowed on the tracked branch once that PartCAD is on PyPI (rule 4), and the
+  pull request that moves the pin says so. Until it is, the change waits on a branch of its own: on the
+  tracked branch it would hand everybody who tracks that branch directly a floor no `pc upgrade` can meet
+  yet. The index's `devel` may track that branch in the meantime, from as soon as the PartCAD it needs is on
+  PartCAD's `devel` -- a PartCAD running from its sources reads the index's `devel`, which is how a package and
+  the PartCAD feature it needs are developed together -- and goes back to the tracked branch once the release
+  is on PyPI and the change is merged there. A package that wants to keep serving older releases as well can
+  choose between two forms in `partcad.yaml`, which is a Jinja2 template, asking first whether the PartCAD
+  reading it knows the question: `{% if partcad_version_major is defined and
+  partcad_version_at_least("0.8.200") %}` ([Serving two PartCADs at
   once](https://partcad.readthedocs.io/en/latest/config_package.html#serving-two-partcads));
 * everything other packages may refer to is still there and still means the same: every part, assembly,
   sketch, interface, port, parameter and sub-package, with the same name, units, defaults and placement.
@@ -83,8 +95,9 @@ A change is breaking when anything that used the package stops working or comes 
 
 * removing or renaming a part, assembly, sketch, interface, port, parameter or sub-package;
 * changing what a parameter means, its units or its default, or where a port is, so that what is mated to it
-  moves;
-* raising `partcad:` above where the branch's window starts: requiring a newer PartCAD.
+  moves.
+
+Raising `partcad:` is not one of these: rule 4 allows it on the tracked branch.
 
 Such a change does not go to the tracked branch. Instead:
 
@@ -107,7 +120,7 @@ Such a change does not go to the tracked branch. Instead:
    and retire the old one later. Say in the description what breaks, for whom, and which PartCAD the new
    branch requires.
 
-Rule 4 holds the new branch to the `partcad:` it declares when that pull request is merged.
+From then on, the new branch is the one rule 4 is about.
 
 ## Releasing the index
 
@@ -115,7 +128,8 @@ For the maintainers of this repository:
 
 1. **Move the pins**, when that is wanted: `pc update` in a checkout of `devel` moves every tracked dependency to
    the tip of its branch. Review the diff -- each moved pin is new commits of that dependency -- and open it as a
-   pull request against `devel`.
+   pull request against `devel`. A moved pin can raise a package's `partcad:` (rule 4): the pull request says
+   which ones did, and step 3 is what keeps that from reaching `main` before that PartCAD can be installed.
 2. **Test `devel`** with the PartCAD release the change needs, or the latest one: `pc --devel-index` (or
    `PC_DEVEL_INDEX=true`) makes any command in a package that imports the index use its `devel` instead of its
    `main`, wherever it appears in the dependency tree. A PartCAD running from its sources (`pip install -e`,
@@ -148,3 +162,32 @@ For the maintainers of this repository:
 older than it refuses `//pub` at its root, with one message, rather than one package at a time. Do it when that
 one message is better than the many -- when most of what the index pins requires a newer PartCAD anyway -- and in
 a pull request of its own.
+
+## Which PartCAD the index supports
+
+**Today, the newest release.** There is one index, and it is meant to work with the newest PartCAD on PyPI. It
+works with older releases only as far as each package's `partcad:` allows, and a package may raise that floor on
+the branch the index tracks whenever it needs something a newer PartCAD has (rule 4). Somebody on an older
+PartCAD whose `pc update` brings in such a package is asked to `pc upgrade`, rather than served an older form of
+the package. That keeps every package on one branch, and every fix and feature in front of everybody, at the
+price of making `pc upgrade` part of `pc update`.
+
+What still holds:
+
+* **The order of the releases.** A tracked branch raises its floor only to a PartCAD that is on PyPI, and the
+  index's `main` pins a commit only once the PartCAD its `partcad:` requires is there (rule 2), so that every
+  floor `pc update` hands out is one `pc upgrade` can meet.
+* **Saying so.** The pull request that moves a pin across a raised `partcad:` names the PartCAD it now requires.
+* **Everything else in rule 4.** A raised floor is the only change the exception covers: what other packages
+  refer to stays, as [Making a breaking change](#making-a-breaking-change) says.
+* **Choice.** A package may still serve older releases too, with `partcad_version_at_least()`, or keep a branch
+  for them; it does not have to.
+
+**Later, perhaps, an index branch per major PartCAD release.** Once making everybody take the newest release is
+no longer acceptable, the plan is to keep a branch of this repository per major PartCAD release (`partcad-1`,
+`partcad-2`, ...), each pinning revisions that work with that release, with `main` following the newest. The
+exception in rule 4 would then hold within a major release: a package that starts requiring a newer major
+release would move on that release's branch of the index only, and stay at its last revision that works on the
+branches of the older ones. This is not implemented: an installed PartCAD reads this repository's `main` (and one
+running from its sources, its `devel`) whatever its own version, so it would first have to choose the branch of
+the index that matches its major release. When it does, this section and rule 4 change with it.

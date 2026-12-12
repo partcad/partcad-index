@@ -1,0 +1,8 @@
+dependencies:
+  quadwild-bimdf:
+    desc: A pure-quad remesh by QuadWild with Bi-MDF -- any object exported as a quad mesh in Wavefront OBJ, its patches following the part's own edges, and STEP, IGES, BREP, STL or OBJ files remeshed into solids of quad faces (planar, or one bilinear face each) -- run in a container image the package publishes for amd64 and arm64.
+    type: git
+    url: https://github.com/partcad/partcad-quadwild-bimdf
+    track: main
+    revision: a2246a0865164e2874b80e679991c95bee91cd76
+    web: https://github.com/cgg-bern/quadwild-bimdf

@@ -4,40 +4,40 @@ dependencies:
     type: git
     url: https://github.com/partcad/partcad-cae-calculix
     track: main
-    revision: a28d06e8a044510f1c75948ed73d1cef3fb237c8
+    revision: 535896b42de8a20e13f896f420810bba98cd7afe
     web: https://www.calculix.de/
   code_aster:
     desc: Finite element, modal and heat transfer analysis, by Code_Aster.
     type: git
     url: https://github.com/partcad/partcad-cae-code-aster
     track: main
-    revision: 8a2dfe8ec9b47f59329eb2ace28e4a0b54e9a830
+    revision: 636d613c87f41d5989f9824e1c133942081c9aa2
     web: https://code-aster.org/
   code_saturne:
     desc: Fluid dynamics analysis, by code_saturne.
     type: git
     url: https://github.com/partcad/partcad-cae-code-saturne
     track: main
-    revision: def49eafa8157f575b210f336c2f96d57f391c2a
+    revision: a59bdfa6635f241bdc88db42b51d28a1f30e4614
     web: https://www.code-saturne.org/
   elmer:
     desc: Finite element, modal, heat transfer and fluid dynamics analysis, by Elmer.
     type: git
     url: https://github.com/partcad/partcad-cae-elmer
     track: main
-    revision: 88ca49c49171e2944eec43ab2dde11365c9b050b
+    revision: d6a2b4e5df3ad29b13311bcf9869593e37aafc29
     web: https://www.elmerfem.org/
   moose:
     desc: Finite element, modal, heat transfer and fluid dynamics analysis, by MOOSE.
     type: git
     url: https://github.com/partcad/partcad-cae-moose
     track: main
-    revision: 7a96f3453e9964a87c3dd2cb7b8aacdb240ebed3
+    revision: a561391e69e642c4e6c6489b8f9d38a69e0d7e22
     web: https://mooseframework.inl.gov/
   openfoam:
     desc: Fluid dynamics analysis, by OpenFOAM.
     type: git
     url: https://github.com/partcad/partcad-cae-openfoam
     track: main
-    revision: 02a9c8b06e9ab6d4833d0aec23dfd1d21dd68061
+    revision: 88504588ef8a2d50b9df7ec6824b967ec2f07b76
     web: https://www.openfoam.com/

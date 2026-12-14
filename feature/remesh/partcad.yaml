@@ -4,5 +4,5 @@ dependencies:
     type: git
     url: https://github.com/partcad/partcad-quadwild-bimdf
     track: main
-    revision: a2246a0865164e2874b80e679991c95bee91cd76
+    revision: aae33be71899ad2fa7b558a0efa5b2280b20de76
     web: https://github.com/cgg-bern/quadwild-bimdf

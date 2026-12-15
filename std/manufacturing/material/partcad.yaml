@@ -40,4 +40,4 @@ dependencies:
     type: git
     url: https://github.com/partcad/std-manufacturing-materials-wood
     track: main
-    revision: 602fc34db50fbf063a85f212f58c6eecfb6fb07a
+    revision: 539fc9eb882eef7c8b15a33d0cdc980148220910

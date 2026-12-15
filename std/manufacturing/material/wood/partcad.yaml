@@ -1,0 +1,274 @@
+# The package path this catalogue is published at, so that standalone
+# development uses the very same addresses its consumers will.
+name: //pub/std/manufacturing/material/wood
+
+# Every density is in kg/m^3, the unit PartCAD has read a density in since
+# partcad/partcad#755 (0.8.174). Each species claims a colour, which PartCAD
+# reads from the CMF release on. 0.10.23 is the release the two sibling
+# catalogues, //pub/std/manufacturing/material/metal and .../plastic, are
+# written against, and nothing here has been tried with an older one.
+partcad: ">=0.10.23"
+
+desc: Softwoods as dimensional lumber and plywood are sold in - the species groups North American lumber is graded in - as PartCAD materials.
+
+# The conventions this file keeps, so that a reader does not have to work them
+# out from the entries:
+#
+# * A material is a species, or the species group a board is graded and sold
+#   in: 'douglas-fir-larch' is what a grade stamp calls DF-L, 'hem-fir' and
+#   'spruce-pine-fir' are the groups of those names, and 'southern-yellow-pine'
+#   is the Southern Pine group. A group's numbers are said to be of one named
+#   species, or of the mean of several, beside each value.
+#
+# * Every number is The Wood Database's figure for the species, at 12 per cent
+#   moisture content - kiln-dried lumber, which is what the stores sell - and
+#   its URL is beside the entry. Its mechanical values are the USDA Forest
+#   Products Laboratory's (Wood Handbook, 2021, FPL-GTR-282), which it names as
+#   its source. They are figures for small clear specimens: a graded board,
+#   with its knots and its slope of grain, is less stiff than that.
+#
+# * 'density' is the Database's "average dried weight", in kg/m^3, which it
+#   standardises to 12 per cent moisture. A board sold green weighs more, by
+#   the water in it, and is catalogued here as if it were dry.
+#
+# * 'youngsModulus' is the modulus of elasticity along the grain, from static
+#   bending, in Pa: the stiffness a board has as a joist, a stud or a leg.
+#   Across the grain a softwood is a tenth to a twentieth as stiff; wood is
+#   orthotropic, and a single modulus is the one along its length.
+#
+# * Not stated, and why, so that their absence is not read as an oversight:
+#   - 'poissonsRatio': an orthotropic solid has six of them, which differ by
+#     more than a factor of ten; there is no one number to state.
+#   - 'yieldStrength': wood does not yield. It fails in bending at its modulus
+#     of rupture, crushes along the grain and splits across it, at strengths
+#     that differ by more than ten; none of them is a yield strength, and an
+#     analysis handed one as if it were would be confidently wrong.
+#   - 'thermalConductivity': along the grain it is about twice what it is
+#     across it, so again not one number.
+#   - 'mu': the tables of dry wood on dry wood give a range, 0.25 to 0.5
+#     (Engineering ToolBox, https://www.engineeringtoolbox.com/friction-coefficients-d_778.html),
+#     not a value, and the convention of the sibling catalogues is to state a
+#     friction only where the tables agree. A part made of these gets the
+#     simulator's default.
+#
+#   A part made of one of these is analysed at the implementation's own default
+#   for each of them, which is visibly a default.
+#
+# * 'color' is the species as it is sold - planed, unfinished, mostly sapwood
+#   for the pines - and is a display: approximated from The Database's own
+#   description of the wood, which is quoted beside each, and not a measurement.
+#
+# * Plywood is its veneers' species glued in crossed layers. Its density is the
+#   species', since the glue lines are a small part of a panel; it states no
+#   modulus, because crossing the grain of every other layer makes a panel
+#   stiff in both directions and as stiff as the species in neither. It claims
+#   the colour of its face veneer.
+
+# The figures each species and the plywood of it share, written once. Each is
+# the species' entry at The Wood Database, quoted to the digit it prints.
+{% set douglas_fir = {"density": 510, "modulus": 12.17} %}
+{% set western_hemlock = {"density": 465, "modulus": 11.24} %}
+{% set white_spruce = {"density": 425, "modulus": 9.07} %}
+{% set lodgepole_pine = {"density": 465, "modulus": 9.24} %}
+{% set balsam_fir = {"density": 400, "modulus": 9.57} %}
+{% set loblolly_pine = {"density": 570, "modulus": 12.30} %}
+{% set redwood_second_growth = {"density": 385, "modulus": 7.58} %}
+{% set western_red_cedar = {"density": 370, "modulus": 7.66} %}
+{% set ponderosa_pine = {"density": 450, "modulus": 8.90} %}
+{% set eastern_white_pine = {"density": 400, "modulus": 8.55} %}
+{# Spruce-pine-fir is the mean of its three principal species. #}
+{% set spf = [white_spruce, lodgepole_pine, balsam_fir] %}
+
+colors:
+  douglas-fir:
+    desc: >-
+      Douglas fir as planed: "usually a light brown color with a hint of red
+      and/or yellow, with darker growth rings" (The Wood Database). A display
+      colour, approximated
+    display: "#C9A27E"
+  hem-fir:
+    desc: >-
+      Hem-fir as planed, the pale end of western hemlock's "light reddish
+      brown" (The Wood Database). A display colour, approximated
+    display: "#D6BC98"
+  spruce-pine-fir:
+    desc: >-
+      Spruce-pine-fir as planed, white spruce's "creamy white, with a hint of
+      yellow" (The Wood Database). A display colour, approximated
+    display: "#E8D7B2"
+  southern-yellow-pine:
+    desc: >-
+      Southern yellow pine as planed: mostly its "yellowish white" sapwood (The
+      Wood Database, loblolly pine). A display colour, approximated
+    display: "#E0C28E"
+  redwood:
+    desc: >-
+      Redwood heartwood, "from a light pinkish brown to a deep reddish brown"
+      (The Wood Database): the middle of that range. A display colour,
+      approximated
+    display: "#A85D3F"
+  western-red-cedar:
+    desc: >-
+      Western red cedar heartwood, "reddish to pinkish brown" (The Wood
+      Database). A display colour, approximated
+    display: "#B87656"
+  ponderosa-pine:
+    desc: >-
+      Ponderosa pine as planed: mostly its "yellowish white" sapwood (The Wood
+      Database). A display colour, approximated
+    display: "#E3CCA0"
+  eastern-white-pine:
+    desc: >-
+      Eastern white pine as planed, its sapwood "a pale yellow to nearly white"
+      (The Wood Database). A display colour, approximated
+    display: "#E9D6AE"
+
+materials:
+  #
+  # Dimensional lumber, by the species group it is graded in
+  #
+  douglas-fir-larch:
+    formal: DF-L
+    full: Douglas fir-larch
+    desc: |
+      The strongest and stiffest of the common framing woods, and what most
+      lumber sold in the West as "fir" is. Graded together with western larch,
+      whose properties are close to it.
+    url: https://www.wood-database.com/douglas-fir/
+    # Douglas fir, the mean of its four regions (coast, interior west, interior
+    # north and interior south), as The Wood Database gives it.
+    density: {{ douglas_fir.density }}
+    youngsModulus: {{ douglas_fir.modulus }}e+9 # Pa, 12.17 GPa (1,765,000 lbf/in^2)
+    color: ":douglas-fir"
+    tags: [wood, softwood, lumber, structural]
+
+  hem-fir:
+    formal: Hem-Fir
+    full: Hem-fir
+    desc: |
+      Western hemlock graded together with the true firs of the West (grand,
+      white, noble, Pacific silver, California red). A framing wood a little
+      lighter and less stiff than Douglas fir.
+    url: https://www.wood-database.com/western-hemlock/
+    # Western hemlock, the group's principal species.
+    density: {{ western_hemlock.density }}
+    youngsModulus: {{ western_hemlock.modulus }}e+9 # Pa, 11.24 GPa (1,630,000 lbf/in^2)
+    color: ":hem-fir"
+    tags: [wood, softwood, lumber, structural]
+
+  spruce-pine-fir:
+    formal: SPF
+    full: Spruce-pine-fir
+    desc: |
+      The Canadian framing group: white, black, red and Engelmann spruce,
+      lodgepole and jack pine, and balsam and alpine fir, graded and sold as
+      one. Light, pale and easy to nail; the common 2x4 stud.
+    url: https://www.wood-database.com/white-spruce/
+    # The mean of white spruce, lodgepole pine and balsam fir, the group's
+    # three principal species, unweighted: a board of SPF may be any of them,
+    # and the stamp does not say which. Their own pages:
+    #   https://www.wood-database.com/white-spruce/   425 kg/m^3,  9.07 GPa
+    #   https://www.wood-database.com/lodgepole-pine/ 465 kg/m^3,  9.24 GPa
+    #   https://www.wood-database.com/balsam-fir/     400 kg/m^3,  9.57 GPa
+    density: {{ (spf | sum(attribute="density") / 3) | round(0) }}
+    youngsModulus: {{ (spf | sum(attribute="modulus") / 3) | round(2) }}e+9 # Pa
+    color: ":spruce-pine-fir"
+    tags: [wood, softwood, lumber, structural]
+
+  southern-yellow-pine:
+    formal: SYP
+    full: Southern yellow pine
+    desc: |
+      The Southern Pine group - loblolly, longleaf, shortleaf and slash pine -
+      sold in the East and South as "southern yellow pine". The densest and
+      among the stiffest of the framing woods, and the usual wood for
+      pressure-treated lumber.
+    url: https://www.wood-database.com/loblolly-pine/
+    # Loblolly pine, the commonest of the four in today's forests. Longleaf,
+    # the densest of them, is 650 kg/m^3 and 13.70 GPa
+    # (https://www.wood-database.com/longleaf-pine/).
+    density: {{ loblolly_pine.density }}
+    youngsModulus: {{ loblolly_pine.modulus }}e+9 # Pa, 12.30 GPa (1,790,000 lbf/in^2)
+    color: ":southern-yellow-pine"
+    tags: [wood, softwood, lumber, structural, treatable]
+
+  redwood:
+    formal: Redwood
+    full: Coast redwood
+    desc: |
+      Coast redwood, light and soft, whose heartwood resists decay: decks,
+      fences and outdoor furniture. What is sold today is second growth, which
+      is lighter and less stiff than the old-growth timber it replaced.
+    url: https://www.wood-database.com/redwood/
+    # Second growth, as The Wood Database gives it separately from old growth
+    # (450 kg/m^3, 9.24 GPa) and from the mean of the two (415, 8.41).
+    density: {{ redwood_second_growth.density }}
+    youngsModulus: {{ redwood_second_growth.modulus }}e+9 # Pa, 7.58 GPa (1,100,000 lbf/in^2)
+    color: ":redwood"
+    tags: [wood, softwood, lumber, decay-resistant, outdoor]
+
+  western-red-cedar:
+    formal: WRC
+    full: Western red cedar
+    desc: |
+      The lightest of the common lumber woods, aromatic, and with heartwood that
+      resists decay and insects: siding, decks, fences, shingles and outdoor
+      furniture. Weak and soft for framing.
+    url: https://www.wood-database.com/western-red-cedar/
+    density: {{ western_red_cedar.density }}
+    youngsModulus: {{ western_red_cedar.modulus }}e+9 # Pa, 7.66 GPa (1,110,000 lbf/in^2)
+    color: ":western-red-cedar"
+    tags: [wood, softwood, lumber, decay-resistant, outdoor]
+
+  ponderosa-pine:
+    formal: Ponderosa pine
+    full: Ponderosa pine
+    desc: |
+      A western white pine, light and even-grained: boards, millwork, shelving
+      and trim rather than framing.
+    url: https://www.wood-database.com/ponderosa-pine/
+    density: {{ ponderosa_pine.density }}
+    youngsModulus: {{ ponderosa_pine.modulus }}e+9 # Pa, 8.90 GPa (1,290,000 lbf/in^2)
+    color: ":ponderosa-pine"
+    tags: [wood, softwood, lumber]
+
+  eastern-white-pine:
+    formal: EWP
+    full: Eastern white pine
+    desc: |
+      The soft, light, even-grained pine of the East: boards, shelving, trim and
+      furniture. The "pine" of a pine board, where southern yellow pine is the
+      pine of a 2x4.
+    url: https://www.wood-database.com/eastern-white-pine/
+    density: {{ eastern_white_pine.density }}
+    youngsModulus: {{ eastern_white_pine.modulus }}e+9 # Pa, 8.55 GPa (1,240,000 lbf/in^2)
+    color: ":eastern-white-pine"
+    tags: [wood, softwood, lumber]
+
+  #
+  # Plywood, by the species of its veneers
+  #
+  southern-yellow-pine-plywood:
+    formal: SYP plywood
+    full: Southern yellow pine plywood
+    desc: |
+      Plywood of southern yellow pine veneers, the common sheathing and
+      sanded panel of the East and South.
+    url: https://www.wood-database.com/loblolly-pine/
+    # Its veneers' density (southern-yellow-pine, above); no modulus: see the
+    # conventions at the top of this file.
+    density: {{ loblolly_pine.density }}
+    color: ":southern-yellow-pine"
+    tags: [wood, softwood, plywood, panel]
+
+  douglas-fir-plywood:
+    formal: DF plywood
+    full: Douglas fir plywood
+    desc: |
+      Plywood of Douglas fir veneers, the common sheathing and sanded panel of
+      the West.
+    url: https://www.wood-database.com/douglas-fir/
+    # Its veneers' density (douglas-fir-larch, above); no modulus.
+    density: {{ douglas_fir.density }}
+    color: ":douglas-fir"
+    tags: [wood, softwood, plywood, panel]

@@ -1,5 +1,6 @@
 desc: |
-  What parts are made of, and what scenes are filled with. A package here
+  What parts are made of - metals, plastics and woods - and what scenes are
+  filled with. A package here
   catalogues materials, which parts refer to by their "material" parameter and
   scenes by their "medium" as //pub/std/manufacturing/material/<family>:<name>.
 cover:
@@ -32,3 +33,7 @@ dependencies:
 # to the day it moves out into a repository beside the other two, as 'metal'
 # did. Moving it is then one 'dependencies:' entry and a deleted directory, and
 # nothing that names a fluid changes.
+#
+# 'wood' is the fourth - the softwoods dimensional lumber and plywood are sold
+# in, which //pub/std/imperial/dimensional-lumber names as the options of what
+# a board or a panel is made of - and a sub-directory for the same reason.

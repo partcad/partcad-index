@@ -1,0 +1,22 @@
+dependencies:
+  cura:
+    desc: G-code sliced by CuraEngine, for the printer a Cura definition describes, with support wherever the print needs it.
+    type: git
+    url: https://github.com/partcad/partcad-cura
+    track: main
+    revision: 03ca337f2613ce586d73d02a22617bd7b0a5fda3
+    web: https://ultimaker.com/software/ultimaker-cura/
+  orcaslicer:
+    desc: G-code sliced by OrcaSlicer, with its machine, process and filament presets, and support wherever the print needs it.
+    type: git
+    url: https://github.com/partcad/partcad-orca
+    track: main
+    revision: e8017c58055a98ace9ed04ebd4b5083fbcc065f7
+    web: https://github.com/OrcaSlicer/OrcaSlicer
+  prusaslicer:
+    desc: G-code sliced by PrusaSlicer, with support wherever the print needs it.
+    type: git
+    url: https://github.com/partcad/partcad-prusa
+    track: main
+    revision: 5d743683d65faf33df2964a9d21e0df12a06cc75
+    web: https://www.prusa3d.com/prusaslicer/

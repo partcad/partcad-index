@@ -11,4 +11,4 @@ dependencies:
     type: git
     url: https://github.com/partcad/partcad-standard-imperial-dimensional-lumber/
     track: main
-    revision: c38ad98094cb7d32c395d9623c2542ee702e20e3
+    revision: d84124d2d15913fdff01f682f1ef59f0794ba2e1

@@ -1,13 +1,14 @@
 desc: |
-  What parts are made of, and what scenes are filled with. A package here
+  What parts are made of - metals, plastics and woods - and what scenes are
+  filled with. A package here
   catalogues materials, which parts refer to by their "material" parameter and
   scenes by their "medium" as //pub/std/manufacturing/material/<family>:<name>.
 cover:
   package: plastic
 
 dependencies:
-  # Both catalogues need PartCAD 0.10.23 for their parametric and stacked
-  # declarations ('type: enrich', '%...%' numbers). Their 'partcad-0.10.23'
+  # The metal and plastic catalogues need PartCAD 0.10.23 for their parametric
+  # and stacked declarations ('type: enrich', '%...%' numbers). Their 'partcad-0.10.23'
   # branches, which the index tracked for a while, stay where they are:
   # earlier commits of the index name them.
   plastic:
@@ -22,13 +23,21 @@ dependencies:
     url: https://github.com/partcad/std-manufacturing-materials-metals
     track: main
     revision: 34a62f1a8822e5a76d296c5550739298a8a9c2b2
-
-# 'fluid' is the third family - air, fresh water and seawater, what a scene is
-# filled with rather than what a part is made of - and it is a sub-directory
-# here rather than a dependency on a repository of its own only because there is
-# no such repository yet. A sub-directory holding a 'partcad.yaml' is a package
-# of this index like any other, so the catalogue already answers to
-# //pub/std/manufacturing/material/fluid - which is the same address it answers
-# to the day it moves out into a repository beside the other two, as 'metal'
-# did. Moving it is then one 'dependencies:' entry and a deleted directory, and
-# nothing that names a fluid changes.
+  # What a scene is filled with rather than what a part is made of. It was a
+  # sub-directory of this index until it had a repository of its own, and
+  # answers to the same address it did then.
+  fluid:
+    desc: Standard fluids (air, fresh water, seawater), what a scene is filled with
+    type: git
+    url: https://github.com/partcad/std-manufacturing-materials-fluid
+    track: main
+    revision: b2921eb5cc5f38a1ef5d16e7ab055d6cc236e29d
+  # The softwoods dimensional lumber and plywood are sold in, which
+  # //pub/std/imperial/dimensional-lumber offers as what a board or a panel is
+  # made of.
+  wood:
+    desc: Standard softwoods (Douglas fir-larch, hem-fir, spruce-pine-fir, southern yellow pine, redwood, cedar) and plywood
+    type: git
+    url: https://github.com/partcad/std-manufacturing-materials-wood
+    track: main
+    revision: d4b1c235b511150dc0934f9a15304231ab25da10

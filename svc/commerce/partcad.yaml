@@ -10,13 +10,13 @@ dependencies:
     type: git
     url: https://github.com/partcad/svc-commerce-homedepot
     track: main
-    revision: 2d6574871acfd66c6bf46db11cb2ad6aa02a9e55
+    revision: 44556399db696a017e4e242f7587f442ae9d7753
   lowes:
     desc: Lowe's online store.
     type: git
     url: https://github.com/partcad/svc-commerce-lowes
     track: main
-    revision: caf334d223c313c6614a9fcd9cc06794be810d95
+    revision: f09c15c23b279dfb2302a6db564ebc5d40964c4f
   # Catalogues of manufacturers whose sites are built on SAP Commerce: the
   # plugin 'sap_commerce', with every site-specific thing a parameter, which a
   # manufacturer's package enriches with its site - Simpson Strong-Tie's

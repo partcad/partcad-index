@@ -4,5 +4,5 @@ dependencies:
     type: git
     url: https://github.com/partcad/partcad-furniture-basic
     track: main
-    revision: 474448c27a490ba4f2a0d859205af80ef40f7d11
+    revision: 935ac613f4115901b2b02551c46227320de9ea3b
     relPath: workspace

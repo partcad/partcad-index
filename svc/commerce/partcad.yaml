@@ -17,6 +17,37 @@ dependencies:
     url: https://github.com/partcad/svc-commerce-lowes
     track: main
     revision: caf334d223c313c6614a9fcd9cc06794be810d95
+  # Catalogues of manufacturers whose sites are built on SAP Commerce: the
+  # plugin 'sap_commerce', with every site-specific thing a parameter, which a
+  # manufacturer's package enriches with its site - Simpson Strong-Tie's
+  # American range and SICK's catalogue below.
+  sap:
+    desc: Catalogues of manufacturers' sites built on SAP Commerce, as parts - the plugin each one enriches.
+    type: git
+    url: https://github.com/partcad/svc-commerce-sap
+    track: main
+    revision: 39b435779493a92f5c93a9f35fd3748f159ff949
+  # Simpson Strong-Tie: both of its ranges in one package, each a catalogue of
+  # its own and each served to the users of its countries - 'europe'
+  # (strongtie.lv's library, for the European Union and the United Kingdom,
+  # served by the plugin 'strongtie_europe') and 'us' (strongtie.com, for the
+  # United States, served by 'strongtie_us', an enrich of sap's
+  # 'sap_commerce') - and a store, Ottensten, that sells the European range.
+  simpson-strong-tie:
+    desc: Simpson Strong-Tie's connectors, fasteners and anchors - its European and its American range - and a store for the European one.
+    type: git
+    url: https://github.com/partcad/svc-commerce-simpson-strong-tie
+    track: main
+    revision: f82d28ced97eff2fa392c6457c30df43c664d11d
+  # SICK: its sensors, safety systems and automation products, by SICK's own
+  # categories, each built from SICK's STEP model and ordered by its part
+  # number - an enrich of sap's 'sap_commerce'.
+  sick:
+    desc: SICK's sensors, safety systems and automation products, by SICK's categories.
+    type: git
+    url: https://github.com/partcad/svc-commerce-sick
+    track: main
+    revision: b251d8ad72fb0d2699f47ab9cd05c0cf2ef1289f
   # The LEGO stores. Each quotes a part declared with 'vendor: lego' and its
   # LDraw number as its SKU, the number //pub/universe/lego names it by.
   lego-pick-a-brick:

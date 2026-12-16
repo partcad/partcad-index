@@ -4,7 +4,7 @@ dependencies:
     type: git
     url: https://github.com/partcad/partcad-sim-gazebo
     track: main
-    revision: cc0d51901a4178f2ca7190ce5e9ceb618797c56a
+    revision: 281f4f0bb150d8c8d9d584274692cf98e3311f0d
     web: https://gazebosim.org/
   mujoco:
     desc: Reading, writing, opening and simulating a MuJoCo model, in MJCF.

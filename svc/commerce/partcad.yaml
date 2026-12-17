@@ -26,7 +26,7 @@ dependencies:
     type: git
     url: https://github.com/partcad/svc-commerce-sap
     track: main
-    revision: 25f6d935799ebc9315da4564df6c812aaf23dcea
+    revision: 0c38fe555fd1b17b56916e081aa2cd18ec6aa61e
   # Simpson Strong-Tie: both of its ranges in one package, each a catalogue of
   # its own and each served to the users of its countries - 'europe'
   # (strongtie.lv's library, for the European Union and the United Kingdom,
@@ -38,7 +38,7 @@ dependencies:
     type: git
     url: https://github.com/partcad/svc-commerce-simpson-strong-tie
     track: main
-    revision: 6800297b0236f80d287dc5afd34597ee72df97fb
+    revision: 91fb431534c275671e4ba1f3bb2d8b1c4362ea73
   # SICK: its sensors, safety systems and automation products, by SICK's own
   # categories, each built from SICK's STEP model and ordered by its part
   # number - an enrich of sap's 'sap_commerce'.
@@ -47,7 +47,7 @@ dependencies:
     type: git
     url: https://github.com/partcad/svc-commerce-sick
     track: main
-    revision: 8931661c9674493307b146574a047a03b8706887
+    revision: 9ae5c935cce02a188b16b6a5931f5d18f0a0633c
   # The LEGO stores. Each quotes a part declared with 'vendor: lego' and its
   # LDraw number as its SKU, the number //pub/universe/lego names it by.
   lego-pick-a-brick:

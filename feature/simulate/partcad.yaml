@@ -11,5 +11,5 @@ dependencies:
     type: git
     url: https://github.com/partcad/partcad-sim-mujoco
     track: main
-    revision: dc99e9213801b957e0298604edfa3065f969daf8
+    revision: a7ab579005e751ad89fb18d85376ceaed75e7b26
     web: https://mujoco.org/

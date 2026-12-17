@@ -4,4 +4,4 @@ dependencies:
     type: git
     url: https://github.com/openvmp/openvmp-models
     track: main
-    revision: dc3bcab9a60b653b1a43b1504bda6a2974023cb7
+    revision: e9531a5ad59e8eeb9a1fb01347b0947ff191ab89

@@ -4,7 +4,7 @@ dependencies:
     type: git
     url: https://github.com/partcad/partcad-robotics-part-vendor-gobilda.git
     track: main
-    revision: 5148f4f78233552448a26139583ad921298f0621
+    revision: 0b4dea973956e25e23dcd1af4b933635c6ec38dc
   dfrobot:
     desc: DFRobot
     type: git

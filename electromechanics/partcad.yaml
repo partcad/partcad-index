@@ -18,4 +18,4 @@ dependencies:
     type: git
     url: https://github.com/partcad/partcad-electromechanics-towerpro.git
     track: main
-    revision: 83775bf2722f831ea5b42a16b9edb09922750c8b
+    revision: aa6417fb6e792019718da7f92676b44a1a538dc2

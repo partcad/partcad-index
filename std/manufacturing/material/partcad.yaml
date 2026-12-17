@@ -16,7 +16,7 @@ dependencies:
     type: git
     url: https://github.com/partcad/std-manufacturing-materials-plastic
     track: main
-    revision: 9f0c9d2bcdaaef6d4ab71b6fa4001ba48702c067
+    revision: 71e2ee1aac05aaa56f8111c0d963598db8f5b764
   metal:
     desc: Standard metals and alloys (aluminium, steel, stainless, titanium, magnesium, copper, nickel)
     type: git

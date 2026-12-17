@@ -7,13 +7,13 @@ dependencies:
     type: git
     url: https://github.com/partcad/partcad-electronics-sbcs-intel.git
     track: main
-    revision: 598777736862c8bf42f95da85cb9284d47ce2659
+    revision: de23f5a7bf95ba5336a087c172c9b15c9767f1e8
   raspberrypi:
     desc: RaspberryPi
     type: git
     url: https://github.com/partcad/partcad-electronics-sbcs-raspberrypi.git
     track: main
-    revision: 1573e918bd02e5d60397cea61d8934b5a0992725
+    revision: 78ab8c2b6f3a2ce06af2621b5bd686c745e8b846
   arduino:
     desc: Arduino
     type: git

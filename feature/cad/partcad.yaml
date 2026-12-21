@@ -27,3 +27,10 @@ dependencies:
     track: main
     revision: 304f5c91e5fde43daf0ffeb2d79a6ba935ab1684
     web: https://codeberg.org/mucad/mucad
+  bob:
+    desc: Parts written as Bob scripts (`.pipe`) -- meshes in the materials the script gives them, with the part's parameters set on the script's top-level values -- and photographs of any object, path-traced by Bob. Bob runs from the package's image wherever the docker sandbox is in use (amd64, and arm64 through QEMU rather than Rosetta, on every platform), or on Linux as its pinned release, downloaded on first use.
+    type: git
+    url: https://github.com/partcad/partcad-bob
+    track: main
+    revision: d9c34ac610b835615bad71957a0eb82e74cb90e9
+    web: https://github.com/bndrwe/bob

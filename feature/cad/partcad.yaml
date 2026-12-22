@@ -28,7 +28,7 @@ dependencies:
     revision: 304f5c91e5fde43daf0ffeb2d79a6ba935ab1684
     web: https://codeberg.org/mucad/mucad
   bob:
-    desc: Parts written as Bob scripts (`.pipe`) -- meshes drawn in the materials the script gives them and made of the materials this index catalogues Bob's presets as, with the part's parameters set on the script's top-level values -- assemblies of the parts a Bob script makes, each a part of its own that other objects refer to (PartCAD 0.10.118 and later), and photographs of any object, path-traced by Bob. Bob runs from the package's image wherever the docker sandbox is in use (amd64, and arm64 through QEMU rather than Rosetta, on every platform), or on Linux as its pinned release, downloaded on first use.
+    desc: Parts written as Bob scripts (`.pipe`) -- meshes drawn in the materials the script gives them and made of the materials this index catalogues Bob's presets as, with the part's parameters set on the script's top-level values -- assemblies of the parts a Bob script makes, each a part of its own that other objects refer to (PartCAD 0.10.120 and later), and photographs of any object, path-traced by Bob. Bob runs from the package's image wherever the docker sandbox is in use (amd64, and arm64 through QEMU rather than Rosetta, on every platform), or on Linux as its pinned release, downloaded on first use.
     type: git
     url: https://github.com/partcad/partcad-bob
     track: main

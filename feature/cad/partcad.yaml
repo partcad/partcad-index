@@ -32,5 +32,5 @@ dependencies:
     type: git
     url: https://github.com/partcad/partcad-bob
     track: main
-    revision: 12248d62d797cbe8a20b8fd563112d2ad2958a86
+    revision: 636541a0154b5d54162e0fe6c75a64388856812a
     web: https://github.com/bndrwe/bob

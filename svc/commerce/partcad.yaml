@@ -26,7 +26,7 @@ dependencies:
     type: git
     url: https://github.com/partcad/svc-commerce-sap
     track: main
-    revision: 0c38fe555fd1b17b56916e081aa2cd18ec6aa61e
+    revision: df83a3802a5997292c5ed10bac614978ecbf01fb
   # Simpson Strong-Tie: both of its ranges in one package, each a catalogue of
   # its own and each served to the users of its countries - 'europe'
   # (strongtie.lv's library, for the European Union and the United Kingdom,
@@ -38,7 +38,7 @@ dependencies:
     type: git
     url: https://github.com/partcad/svc-commerce-simpson-strong-tie
     track: main
-    revision: 91fb431534c275671e4ba1f3bb2d8b1c4362ea73
+    revision: e4c435088b335410e985738a3816f2cd1480642d
   # SICK: its sensors, safety systems and automation products, by SICK's own
   # categories, each built from SICK's STEP model and ordered by its part
   # number - an enrich of sap's 'sap_commerce'.

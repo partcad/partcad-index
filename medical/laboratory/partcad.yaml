@@ -6,4 +6,4 @@ dependencies:
     type: git
     url: https://github.com/openvmp/forked-FourThievesVinegar-solderless-microlab
     track: feature/partcad
-    revision: f0fdbba071e4f1d7f67bafaf08ca755ea2c73c8b
+    revision: df6b885aa73b746a56065e57c0b82622f0c91223

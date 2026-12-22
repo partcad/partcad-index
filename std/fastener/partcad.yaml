@@ -15,4 +15,4 @@ dependencies:
     type: git
     url: https://github.com/partcad/std-fastener-nail
     track: main
-    revision: 891b2fba9b332d38c609ac6bb09c74218fd2ec5c
+    revision: 27335b0b1850d210e9f3ecba0c286c4176a4d14e

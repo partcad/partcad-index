@@ -14,7 +14,7 @@ dependencies:
     type: git
     url: https://github.com/partcad/partcad-bosl2/
     track: main
-    revision: fdba57672e2bff7434386fa78428e13062ce4d46
+    revision: 033d1fddc366f5bacc6ff1a4a405830e3ba10032
   m:
     desc: Standard M* interfaces
     type: git

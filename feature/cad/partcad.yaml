@@ -41,3 +41,10 @@ dependencies:
     track: main
     revision: 62791fb8f6d6bdc8419730d6885f72a7392fd8f9
     web: https://github.com/pzfreo/uppart
+  torchcad:
+    desc: Parts written as TorchCAD programs (`.yaml`) -- parameters, primitives and operations on them -- built on the CPU into a solid per body the program outputs, flat sides as flat faces and round ones as facets, in the colours it gives them and with the part's parameters set on the program's. Needs PartCAD 0.10.107 or later, and Python 3.11 to 3.14.
+    type: git
+    url: https://github.com/partcad/partcad-torchcad
+    track: main
+    revision: f2be7b15e884708dfd452b9d6e8db4d7057d8164
+    web: https://github.com/IDEALLab/TorchCAD

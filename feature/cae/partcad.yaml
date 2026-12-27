@@ -39,7 +39,7 @@ dependencies:
     type: git
     url: https://github.com/partcad/partcad-cae-openfoam
     track: main
-    revision: 88504588ef8a2d50b9df7ec6824b967ec2f07b76
+    revision: c2e7b0a25ab31d59f49f36831899a16c17cd1e85
     web: https://www.openfoam.com/
   screening:
     desc: What flows around an object, in seconds, by closed forms - wind on a bluff body, a rotor's power, where a hull floats.

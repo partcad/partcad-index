@@ -1,0 +1,29 @@
+# Inventory systems, each as two suppliers: 'stock' is what is on the user's own
+# shelves, and 'purchasing' the vendors the system knows, at the prices it has
+# for them. Each is of the user's own installation or account ('pc login'), and
+# looks a part up by the 'vendor' and the 'sku' it declares.
+dependencies:
+  inventree:
+    desc: InvenTree as a supplier - what you have in stock, free or at its cost, and your vendors at the prices you have for them, ordered as purchase orders. Needs PartCAD 0.10.149 or later.
+    type: git
+    url: https://github.com/partcad/svc-inventory-inventree
+    track: main
+    revision: 5223c769203232e7e153aa01eccc12a88948412f
+  erpnext:
+    desc: ERPNext as a supplier - what you have in stock, free or at its cost, and your vendors at the prices you have for them, ordered as purchase orders. Needs PartCAD 0.10.149 or later.
+    type: git
+    url: https://github.com/partcad/svc-inventory-erpnext
+    track: main
+    revision: 95f16dc4f741b3ebc41da0941bd0987c619987cc
+  odoo:
+    desc: Odoo Inventory as a supplier - what you have in stock, free or at its cost, and your vendors at the prices you have for them, ordered as purchase orders. Needs PartCAD 0.10.149 or later.
+    type: git
+    url: https://github.com/partcad/svc-inventory-odoo
+    track: main
+    revision: 0bc5335dd5a0dc4e44422324876cdf2956d0b413
+  zoho:
+    desc: Zoho Inventory as a supplier - what you have in stock, free or at its cost, and your vendors at the prices you have for them, ordered as purchase orders. Needs PartCAD 0.10.149 or later.
+    type: git
+    url: https://github.com/partcad/svc-inventory-zoho
+    track: main
+    revision: bdcadaf96b2074d815933c37dde316ee9cd3f6d6

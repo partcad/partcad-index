@@ -41,3 +41,23 @@ dependencies:
     track: main
     revision: 88504588ef8a2d50b9df7ec6824b967ec2f07b76
     web: https://www.openfoam.com/
+  screening:
+    desc: What flows around an object, in seconds, by closed forms - wind on a bluff body, a rotor's power, where a hull floats.
+    type: git
+    url: https://github.com/partcad/partcad-cae-screening
+    track: main
+    revision: 15e0d9981eb2ca12a94b2e6093aa4f628de3ce5a
+  aerosandbox:
+    desc: How a wing flies, by AeroSandbox's vortex lattice.
+    type: git
+    url: https://github.com/partcad/partcad-cae-aerosandbox
+    track: main
+    revision: 4db33b224daae6cfc9c472f3319d2bcdce462f92
+    web: https://github.com/peterdsharpe/AeroSandbox
+  capytaine:
+    desc: How a hull moves in waves, by Capytaine's boundary elements.
+    type: git
+    url: https://github.com/partcad/partcad-cae-capytaine
+    track: main
+    revision: d8638d0b88a0fafc81572b834ee8560dc8062851
+    web: https://capytaine.org/

@@ -1,0 +1,14 @@
+# Manufacturers: services that make a part to order from its CAD model. A part
+# is routed to one when the manufacturer makes parts by its method and in its
+# material, and it is then bought made to order unless the user marks it "build"
+# in Build vs Buy. A manufacturer is asked about every part it could make, in
+# any package of a context that has loaded it, after the suppliers that part's
+# own package names. A part that says 'private: true' goes only to one that says
+# 'private: true' too, which none here does.
+dependencies:
+  sendcutsend:
+    desc: SendCutSend - sheet cut by laser, waterjet or router, and bent, made to order from a part's STEP model. Tests a part against SendCutSend's published catalogue, and, once 'pc login' has signed in, quotes it on SendCutSend's site and orders it with 'pc supply order', which shows the total and asks first. Needs PartCAD 0.10.61 or later.
+    type: git
+    url: https://github.com/partcad/partcad-sendcutsend
+    track: main
+    revision: af053ab5f9d89f5f16ebeddcadaacfcf002c419d

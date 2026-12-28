@@ -8,22 +8,22 @@ dependencies:
     type: git
     url: https://github.com/partcad/svc-inventory-inventree
     track: main
-    revision: 5223c769203232e7e153aa01eccc12a88948412f
+    revision: f38b6d3b101c8254163c47539445ffdc5ae81888
   erpnext:
     desc: ERPNext as a supplier - what you have in stock, free or at its cost, and your vendors at the prices you have for them, ordered as purchase orders. Needs PartCAD 0.10.149 or later.
     type: git
     url: https://github.com/partcad/svc-inventory-erpnext
     track: main
-    revision: 95f16dc4f741b3ebc41da0941bd0987c619987cc
+    revision: 6be896f7e471cbb91c65d0dffc9a7b1e159b2716
   odoo:
     desc: Odoo Inventory as a supplier - what you have in stock, free or at its cost, and your vendors at the prices you have for them, ordered as purchase orders. Needs PartCAD 0.10.149 or later.
     type: git
     url: https://github.com/partcad/svc-inventory-odoo
     track: main
-    revision: 0bc5335dd5a0dc4e44422324876cdf2956d0b413
+    revision: 9fe45297a40e8678d7e0a9b7807e06a1275ff68b
   zoho:
     desc: Zoho Inventory as a supplier - what you have in stock, free or at its cost, and your vendors at the prices you have for them, ordered as purchase orders. Needs PartCAD 0.10.149 or later.
     type: git
     url: https://github.com/partcad/svc-inventory-zoho
     track: main
-    revision: bdcadaf96b2074d815933c37dde316ee9cd3f6d6
+    revision: 07b67ff14029e8b95f3e230c4348967b3b1eef7a

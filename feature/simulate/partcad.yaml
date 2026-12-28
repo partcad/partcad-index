@@ -4,40 +4,40 @@ dependencies:
     type: git
     url: https://github.com/partcad/partcad-sim-gazebo
     track: main
-    revision: 060ebbd4f6e4fafb73b2f8118ad6bada8813a279
+    revision: 96892098ae2c3e35234220328d3cfa90d909c654
     web: https://gazebosim.org/
   isaac:
     desc: Simulating a PartCAD scene in NVIDIA Isaac Sim (PhysX 5), on the GPU.
     type: git
     url: https://github.com/partcad/partcad-sim-isaac
     track: main
-    revision: e1e857268230c7e262b66fdcf4a33134a719fe4f
+    revision: a6f0037831b2af24bee7570ca9235737f81c05ce
     web: https://developer.nvidia.com/isaac/sim
   mujoco:
     desc: Reading, writing, opening and simulating a MuJoCo model, in MJCF.
     type: git
     url: https://github.com/partcad/partcad-sim-mujoco
     track: main
-    revision: a58246c465b4ef616d8984b976137e0b4e1dee7c
+    revision: 921847087354b048aec4aed9a392ad094f6ccf94
     web: https://mujoco.org/
   physx:
     desc: Simulating a PartCAD scene in NVIDIA PhysX 5, through SAPIEN.
     type: git
     url: https://github.com/partcad/partcad-sim-physx
     track: main
-    revision: 887310874e2e46aef9cdaba1e93de8b27b3c65fa
+    revision: c9661dedaa3f69c015aafdcc1962d2a3c80e34c4
     web: https://github.com/NVIDIA-Omniverse/PhysX
   pybullet:
     desc: Simulating a PartCAD scene in Bullet, through PyBullet.
     type: git
     url: https://github.com/partcad/partcad-sim-pybullet
     track: main
-    revision: 99b6b5a60a0b277c477a6acee361be9645869a4a
+    revision: 90582b0e4a79c1079d9aa67ce05e9a912cd42c3b
     web: https://pybullet.org/
   webots:
     desc: Writing, opening and simulating a Webots world.
     type: git
     url: https://github.com/partcad/partcad-sim-webots
     track: main
-    revision: 41b2d37ecdfaa2fcca5a9105f12d05f1d26db6c3
+    revision: ae3486f927d0ad2069467537c97250c52f046545
     web: https://cyberbotics.com/

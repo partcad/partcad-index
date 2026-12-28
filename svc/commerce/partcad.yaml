@@ -72,3 +72,29 @@ dependencies:
     url: https://github.com/partcad/partcad-svc-commerce-ikea
     track: master
     revision: bdae15fe115c3d45d38fa8bc27e8fd57061c8538
+  # Distributors of electronic components. Each quotes a part by the
+  # distributor's own number or by its manufacturer and part number, and has a
+  # catalogue, 'products', that is searched and never listed. Each takes a key of
+  # the user's own ('pc login', once for the store and once for the catalogue).
+  digikey:
+    desc: DigiKey, quoted for your country; and its range, by DigiKey's categories.
+    type: git
+    url: https://github.com/partcad/partcad-svc-commerce-digikey
+    track: main
+    revision: 9f84b352a7b144fccf3b30e9dfc7af0de519b60f
+  # Its API has no categories and no 3D models: a product is found and bought,
+  # not built.
+  mouser:
+    desc: Mouser, quoted in your account's currency; and its range, searched, with nothing to build.
+    type: git
+    url: https://github.com/partcad/partcad-svc-commerce-mouser
+    track: main
+    revision: ffd735abc2778eca3d360a2b47ef4f4488d3a996
+  # Quotes a manufacturer's part at the cheapest offer among the authorized
+  # distributors Octopart indexes, through Nexar's API.
+  octopart:
+    desc: Octopart, the cheapest authorized distributor's offer in your currency; and what they sell, by Octopart's categories.
+    type: git
+    url: https://github.com/partcad/partcad-svc-commerce-octopart
+    track: main
+    revision: ceec98d29bad256a1c3d04826fb23de7553234a2

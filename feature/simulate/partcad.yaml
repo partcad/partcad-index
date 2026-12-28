@@ -18,7 +18,7 @@ dependencies:
     type: git
     url: https://github.com/partcad/partcad-sim-mujoco
     track: main
-    revision: 921847087354b048aec4aed9a392ad094f6ccf94
+    revision: 33bd220105c0ea81559a5a6a4239bb6c0d8aa7bb
     web: https://mujoco.org/
   physx:
     desc: Simulating a PartCAD scene in NVIDIA PhysX 5, through SAPIEN.

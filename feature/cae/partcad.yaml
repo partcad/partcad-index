@@ -27,6 +27,13 @@ dependencies:
     track: main
     revision: d6a2b4e5df3ad29b13311bcf9869593e37aafc29
     web: https://www.elmerfem.org/
+  fieldcraft:
+    desc: Finite element (with linear buckling), modal, heat transfer and lattice Boltzmann fluid dynamics analysis, by FieldCraft.
+    type: git
+    url: https://github.com/partcad/partcad-cae-fieldcraft
+    track: main
+    revision: 9d64864b92bbdd2a4e212c0be19a6482533311db
+    web: https://github.com/tangency-labs/fieldcraft
   moose:
     desc: Finite element, modal, heat transfer and fluid dynamics analysis, by MOOSE.
     type: git
